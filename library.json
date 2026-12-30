@@ -1,0 +1,8 @@
+{
+  "books": [
+    { "id": "B-014", "title": "The Salt Road" },
+    { "id": "B-022", "title": "Gardening on Clay" }
+  ],
+  "members": [{ "id": "M-07", "name": "Dee Harrow" }],
+  "loans": []
+}

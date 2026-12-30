@@ -32,4 +32,14 @@ describe('reservations', () => {
   it('will not let a member reserve a book they have', () => {
     assert.throws(() => reserve(lentToDee(), 'B1', 'M1', '2026-12-02'), /M1 already has B1/);
   });
+
+  it('will not reserve a book that is on the shelf', () => {
+    assert.throws(() => reserve(library(), 'B1', 'M2', '2026-12-02'), /B1 is on the shelf/);
+  });
+
+  it('names an unknown book or member', () => {
+    const lib = lentToDee();
+    assert.throws(() => reserve(lib, 'B9', 'M2', '2026-12-02'), /No book B9/);
+    assert.throws(() => reserve(lib, 'B1', 'M9', '2026-12-02'), /No member M9/);
+  });
 });

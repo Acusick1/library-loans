@@ -4,7 +4,7 @@ import { overdueLoans } from './overdue.js';
 import { fineFor } from './fines.js';
 import { today } from './dates.js';
 import { addBook, addMember, findBooks } from './catalogue.js';
-import { reserve, cancel, nextInQueue } from './reservations.js';
+import { reserve, cancelReservation, nextInQueue } from './reservations.js';
 
 const FILE = 'library.json';
 const [command, bookId, memberId] = process.argv.slice(2);
@@ -22,10 +22,9 @@ try {
   } else if (command === 'renew') {
     console.log(`Now due ${renew(library, bookId, on).due}`);
   } else if (command === 'reserve') {
-    reserve(library, bookId, memberId, on);
-    console.log(`Reserved, ${library.reservations.filter((r) => r.book === bookId).length} in the queue`);
+    console.log(`Reserved, number ${reserve(library, bookId, memberId, on)} in the queue`);
   } else if (command === 'cancel') {
-    cancel(library, bookId, memberId);
+    cancelReservation(library, bookId, memberId);
     console.log('Reservation cancelled');
   } else if (command === 'overdue') {
     for (const o of overdueLoans(library, on)) {

@@ -1,6 +1,7 @@
 /** Reservations are kept in the order members asked, one list for every book. */
 const queueFor = (library, bookId) => (library.reservations ?? []).filter((r) => r.book === bookId);
 
+/** Adds a member to the end of a book's queue, and returns their place in it (1 is next). */
 export function reserve(library, bookId, memberId, on) {
   if (!library.books.some((b) => b.id === bookId)) throw new Error(`No book ${bookId}`);
   if (!library.members.some((m) => m.id === memberId)) throw new Error(`No member ${memberId}`);
@@ -14,15 +15,14 @@ export function reserve(library, bookId, memberId, on) {
   }
 
   library.reservations ??= [];
-  const reservation = { book: bookId, member: memberId, on };
-  library.reservations.push(reservation);
-  return reservation;
+  library.reservations.push({ book: bookId, member: memberId, on });
+  return queue.length + 1;
 }
 
-/** The member first in the queue for a book, or null. */
+/** The member record ({ id, name }) of whoever is first in a book's queue, or null if nobody is. */
 export function nextInQueue(library, bookId) {
   const first = queueFor(library, bookId)[0];
-  return first ? library.members.find((m) => m.id === first.member) : null;
+  return first ? library.members.find((m) => m.id === first.member) ?? null : null;
 }
 
 /** Takes a member off a book's queue. Says whether they were on it. */
@@ -33,6 +33,6 @@ export function leaveQueue(library, bookId, memberId) {
   return true;
 }
 
-export function cancel(library, bookId, memberId) {
+export function cancelReservation(library, bookId, memberId) {
   if (!leaveQueue(library, bookId, memberId)) throw new Error(`${memberId} has not reserved ${bookId}`);
 }

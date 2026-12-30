@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { lend, giveBack, renew } from '../src/loans.js';
-import { reserve, cancel, nextInQueue } from '../src/reservations.js';
+import { reserve, cancelReservation, nextInQueue } from '../src/reservations.js';
 
 const library = () => ({
   books: [{ id: 'B1', title: 'One' }],
@@ -18,8 +18,8 @@ const lentToDee = () => {
 describe('reservations', () => {
   it('queues members in the order they asked', () => {
     const lib = lentToDee();
-    reserve(lib, 'B1', 'M3', '2026-12-02');
-    reserve(lib, 'B1', 'M2', '2026-12-03');
+    assert.equal(reserve(lib, 'B1', 'M3', '2026-12-02'), 1);
+    assert.equal(reserve(lib, 'B1', 'M2', '2026-12-03'), 2);
     assert.equal(nextInQueue(lib, 'B1').name, 'Sam');
   });
 
@@ -72,8 +72,25 @@ describe('reservations', () => {
     const lib = lentToDee();
     reserve(lib, 'B1', 'M3', '2026-12-02');
     reserve(lib, 'B1', 'M2', '2026-12-03');
-    cancel(lib, 'B1', 'M3');
+    cancelReservation(lib, 'B1', 'M3');
     assert.equal(nextInQueue(lib, 'B1').name, 'Lou');
-    assert.throws(() => cancel(lib, 'B1', 'M3'), /M3 has not reserved B1/);
+    assert.throws(() => cancelReservation(lib, 'B1', 'M3'), /M3 has not reserved B1/);
+  });
+
+  it('lets members queue for a returned book that is being held', () => {
+    const lib = lentToDee();
+    reserve(lib, 'B1', 'M3', '2026-12-02');
+    giveBack(lib, 'B1', '2026-12-04');
+    assert.equal(reserve(lib, 'B1', 'M1', '2026-12-05'), 2);
+  });
+
+  it('passes the hold on when the member it is held for cancels', () => {
+    const lib = lentToDee();
+    reserve(lib, 'B1', 'M3', '2026-12-02');
+    reserve(lib, 'B1', 'M2', '2026-12-03');
+    giveBack(lib, 'B1', '2026-12-04');
+    cancelReservation(lib, 'B1', 'M3');
+    assert.throws(() => lend(lib, 'B1', 'M1', '2026-12-05'), /B1 is reserved for M2/);
+    assert.ok(lend(lib, 'B1', 'M2', '2026-12-05'));
   });
 });

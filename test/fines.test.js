@@ -25,9 +25,9 @@ describe('fines', () => {
   });
 
   it('shows amounts in pounds', () => {
-    assert.equal(pounds(140), '£1.40');
-    assert.equal(pounds(20), '£0.20');
-    assert.equal(pounds(5), '£0.05');
-    assert.equal(pounds(600), '£6.00');
+    assert.equal(formatPounds(140), '£1.40');
+    assert.equal(formatPounds(20), '£0.20');
+    assert.equal(formatPounds(5), '£0.05');
+    assert.equal(formatPounds(600), '£6.00');
   });
 });

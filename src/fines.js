@@ -16,6 +16,6 @@ export function owedBy(library, memberId, on) {
   return Math.max(0, fines - paid);
 }
 
-export function pounds(pence) {
+export function formatPounds(pence) {
   return `£${Math.floor(pence / 100)}.${String(pence % 100).padStart(2, '0')}`;
 }

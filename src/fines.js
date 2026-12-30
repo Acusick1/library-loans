@@ -23,5 +23,5 @@ export function pay(library, memberId, pence, on) {
   const owed = owedBy(library, memberId, on);
   if (pence > owed) throw new Error(`${memberId} only owes ${owed}p`);
   member.paid = (member.paid ?? 0) + pence;
-  return owedBy(library, memberId, on);
+  return owed - pence;
 }

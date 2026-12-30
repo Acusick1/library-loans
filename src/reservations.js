@@ -32,3 +32,7 @@ export function leaveQueue(library, bookId, memberId) {
   library.reservations.splice(at, 1);
   return true;
 }
+
+export function cancel(library, bookId, memberId) {
+  if (!leaveQueue(library, bookId, memberId)) throw new Error(`${memberId} has not reserved ${bookId}`);
+}

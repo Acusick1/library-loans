@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { lend, giveBack, renew } from '../src/loans.js';
-import { reserve, nextInQueue } from '../src/reservations.js';
+import { reserve, cancel, nextInQueue } from '../src/reservations.js';
 
 const library = () => ({
   books: [{ id: 'B1', title: 'One' }],
@@ -66,5 +66,14 @@ describe('reservations', () => {
     giveBack(lib, 'B1', '2026-12-04');
     lend(lib, 'B1', 'M3', '2026-12-05');
     assert.equal(nextInQueue(lib, 'B1').name, 'Lou');
+  });
+
+  it('cancels a reservation, and lets the next member move up', () => {
+    const lib = lentToDee();
+    reserve(lib, 'B1', 'M3', '2026-12-02');
+    reserve(lib, 'B1', 'M2', '2026-12-03');
+    cancel(lib, 'B1', 'M3');
+    assert.equal(nextInQueue(lib, 'B1').name, 'Lou');
+    assert.throws(() => cancel(lib, 'B1', 'M3'), /M3 has not reserved B1/);
   });
 });

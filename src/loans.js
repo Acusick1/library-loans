@@ -14,6 +14,8 @@ export function lend(library, bookId, memberId, on) {
   if (!library.books.some((b) => b.id === bookId)) throw new Error(`No book ${bookId}`);
   if (!library.members.some((m) => m.id === memberId)) throw new Error(`No member ${memberId}`);
   if (openLoan(library, bookId)) throw new Error(`${bookId} is already out`);
+  const first = nextInQueue(library, bookId);
+  if (first && first.id !== memberId) throw new Error(`${bookId} is reserved for ${first.id}`);
 
   const out = library.loans.filter((l) => l.member === memberId && !l.returned);
   if (out.length >= MAX_BOOKS) throw new Error(`${memberId} already has ${MAX_BOOKS} books out`);

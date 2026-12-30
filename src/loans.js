@@ -1,6 +1,6 @@
 import { addDays, daysLate } from './dates.js';
 import { owedBy } from './fines.js';
-import { nextInQueue } from './reservations.js';
+import { nextInQueue, leaveQueue } from './reservations.js';
 
 export const LOAN_DAYS = 21;
 export const MAX_RENEWALS = 2;
@@ -23,6 +23,7 @@ export function lend(library, bookId, memberId, on) {
 
   const loan = { book: bookId, member: memberId, out: on, due: addDays(on, LOAN_DAYS), renewals: 0, returned: null };
   library.loans.push(loan);
+  if (first) leaveQueue(library, bookId, memberId);
   return loan;
 }
 

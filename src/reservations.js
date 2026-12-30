@@ -24,3 +24,11 @@ export function nextInQueue(library, bookId) {
   const first = queueFor(library, bookId)[0];
   return first ? library.members.find((m) => m.id === first.member) : null;
 }
+
+/** Takes a member off a book's queue. Says whether they were on it. */
+export function leaveQueue(library, bookId, memberId) {
+  const at = (library.reservations ?? []).findIndex((r) => r.book === bookId && r.member === memberId);
+  if (at === -1) return false;
+  library.reservations.splice(at, 1);
+  return true;
+}

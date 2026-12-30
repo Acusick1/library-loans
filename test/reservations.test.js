@@ -58,4 +58,13 @@ describe('reservations', () => {
     assert.throws(() => lend(lib, 'B1', 'M1', '2026-12-04'), /B1 is reserved for M3/);
     assert.ok(lend(lib, 'B1', 'M3', '2026-12-05'));
   });
+
+  it('takes a member off the queue when they borrow the book', () => {
+    const lib = lentToDee();
+    reserve(lib, 'B1', 'M3', '2026-12-02');
+    reserve(lib, 'B1', 'M2', '2026-12-03');
+    giveBack(lib, 'B1', '2026-12-04');
+    lend(lib, 'B1', 'M3', '2026-12-05');
+    assert.equal(nextInQueue(lib, 'B1').name, 'Lou');
+  });
 });

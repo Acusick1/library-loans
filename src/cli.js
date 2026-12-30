@@ -1,7 +1,7 @@
 import { load, save } from './store.js';
 import { lend, giveBack, renew } from './loans.js';
 import { overdueLoans } from './overdue.js';
-import { fineFor } from './fines.js';
+import { fineFor, pay } from './fines.js';
 import { today } from './dates.js';
 import { addBook, addMember, findBooks } from './catalogue.js';
 
@@ -22,6 +22,10 @@ try {
     for (const o of overdueLoans(library, on)) {
       console.log(`${o.due}  ${o.title}  (${o.member}, ${o.fine}p)`);
     }
+  } else if (command === 'pay') {
+    // Only plain digits count as pence, so "1.50", "1e2" and "0x10" are refused rather than misread.
+    const pence = /^-?\d+$/.test(memberId ?? '') ? Number(memberId) : Number.NaN;
+    console.log(`Paid, still owes ${pay(library, bookId, pence, on)}p`);
   } else if (command === 'add-book') {
     console.log(`Added ${addBook(library, bookId).id}`);
   } else if (command === 'add-member') {
@@ -31,7 +35,7 @@ try {
       console.log(`${b.id}  ${b.title}  ${b.due ? `out until ${b.due}` : 'on the shelf'}`);
     }
   } else {
-    console.error('commands: loan <book> <member> | return <book> | renew <book> | overdue | find <text> | add-book <title> | add-member <name>');
+    console.error('commands: loan <book> <member> | return <book> | renew <book> | pay <member> <pence> | overdue | find <text> | add-book <title> | add-member <name>');
     process.exit(2);
   }
   if (!['overdue', 'find'].includes(command)) save(FILE, library);

@@ -15,3 +15,13 @@ export function owedBy(library, memberId, on) {
   const paid = library.members.find((m) => m.id === memberId)?.paid ?? 0;
   return Math.max(0, fines - paid);
 }
+
+export function pay(library, memberId, pence, on) {
+  if (!Number.isInteger(pence) || pence <= 0) throw new Error('Pay a whole number of pence, more than 0');
+  const member = library.members.find((m) => m.id === memberId);
+  if (!member) throw new Error(`No member ${memberId}`);
+  const owed = owedBy(library, memberId, on);
+  if (pence > owed) throw new Error(`${memberId} only owes ${owed}p`);
+  member.paid = (member.paid ?? 0) + pence;
+  return owedBy(library, memberId, on);
+}

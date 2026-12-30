@@ -1,7 +1,7 @@
 import { load, save } from './store.js';
 import { lend, giveBack, renew } from './loans.js';
 import { overdueLoans } from './overdue.js';
-import { fineFor } from './fines.js';
+import { fineFor, pounds } from './fines.js';
 import { today } from './dates.js';
 import { addBook, addMember, findBooks } from './catalogue.js';
 
@@ -15,12 +15,12 @@ try {
     console.log(`Due back ${lend(library, bookId, memberId, on).due}`);
   } else if (command === 'return') {
     const fine = fineFor(giveBack(library, bookId, on), on);
-    console.log(fine ? `Returned, fine ${fine}p` : 'Returned');
+    console.log(fine ? `Returned, fine ${pounds(fine)}` : 'Returned');
   } else if (command === 'renew') {
     console.log(`Now due ${renew(library, bookId, on).due}`);
   } else if (command === 'overdue') {
     for (const o of overdueLoans(library, on)) {
-      console.log(`${o.due}  ${o.title}  (${o.member}, ${o.fine}p)`);
+      console.log(`${o.due}  ${o.title}  (${o.member}, ${pounds(o.fine)})`);
     }
   } else if (command === 'add-book') {
     console.log(`Added ${addBook(library, bookId).id}`);

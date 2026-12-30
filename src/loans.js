@@ -1,5 +1,6 @@
 import { addDays, daysLate } from './dates.js';
 import { owedBy } from './fines.js';
+import { nextInQueue } from './reservations.js';
 
 export const LOAN_DAYS = 21;
 export const MAX_RENEWALS = 2;
@@ -33,6 +34,7 @@ export function giveBack(library, bookId, on) {
 export function renew(library, bookId, on) {
   const loan = openLoan(library, bookId);
   if (!loan) throw new Error(`${bookId} is not out`);
+  if (nextInQueue(library, bookId)) throw new Error(`${bookId} is reserved, so it cannot be renewed`);
   if (loan.renewals >= MAX_RENEWALS) throw new Error('No renewals left');
   if (daysLate(loan.due, on) > 0) throw new Error('Overdue books cannot be renewed');
 

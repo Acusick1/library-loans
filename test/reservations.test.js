@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { lend } from '../src/loans.js';
+import { lend, giveBack, renew } from '../src/loans.js';
 import { reserve, nextInQueue } from '../src/reservations.js';
 
 const library = () => ({
@@ -41,5 +41,11 @@ describe('reservations', () => {
     const lib = lentToDee();
     assert.throws(() => reserve(lib, 'B9', 'M2', '2026-12-02'), /No book B9/);
     assert.throws(() => reserve(lib, 'B1', 'M9', '2026-12-02'), /No member M9/);
+  });
+
+  it('stops the book being renewed', () => {
+    const lib = lentToDee();
+    reserve(lib, 'B1', 'M2', '2026-12-02');
+    assert.throws(() => renew(lib, 'B1', '2026-12-03'), /B1 is reserved/);
   });
 });

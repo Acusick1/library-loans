@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { fineFor, owedBy } from '../src/fines.js';
+import { fineFor, owedBy, formatPounds } from '../src/fines.js';
 import { overdueLoans } from '../src/overdue.js';
 
 const loan = { book: 'B1', member: 'M1', due: '2026-12-10', returned: null };
@@ -22,5 +22,12 @@ describe('fines', () => {
   it('lists overdue books', () => {
     const lib = { loans: [loan], books: [{ id: 'B1', title: 'One' }], members: [] };
     assert.deepEqual(overdueLoans(lib, '2026-12-11'), [{ title: 'One', member: 'M1', due: '2026-12-10', fine: 20 }]);
+  });
+
+  it('shows amounts in pounds', () => {
+    assert.equal(formatPounds(140), '£1.40');
+    assert.equal(formatPounds(20), '£0.20');
+    assert.equal(formatPounds(5), '£0.05');
+    assert.equal(formatPounds(600), '£6.00');
   });
 });

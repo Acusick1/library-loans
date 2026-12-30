@@ -15,3 +15,7 @@ export function owedBy(library, memberId, on) {
   const paid = library.members.find((m) => m.id === memberId)?.paid ?? 0;
   return Math.max(0, fines - paid);
 }
+
+export function pounds(pence) {
+  return `£${Math.floor(pence / 100)}.${String(pence % 100).padStart(2, '0')}`;
+}

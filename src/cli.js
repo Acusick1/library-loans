@@ -1,7 +1,7 @@
 import { load, save } from './store.js';
 import { lend, giveBack, renew } from './loans.js';
 import { overdueLoans } from './overdue.js';
-import { fineFor, pounds } from './fines.js';
+import { fineFor, formatPounds } from './fines.js';
 import { today } from './dates.js';
 import { addBook, addMember, findBooks } from './catalogue.js';
 

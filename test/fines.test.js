@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { fineFor, owedBy, pounds } from '../src/fines.js';
+import { fineFor, owedBy, formatPounds } from '../src/fines.js';
 import { overdueLoans } from '../src/overdue.js';
 
 const loan = { book: 'B1', member: 'M1', due: '2026-12-10', returned: null };
